@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С днём рождения, дедушка!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3e8; --ink:#1b2a21; --muted:#4d6054; --card:#fff; --line:#c9d6c0;
+  --green:#17402e; --green-ink:#f4f8ee; --sun:#f2b632; --berry:#c4455a;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101a14;--ink:#e9f0e3;--muted:#a3b5a8;--card:#17251d;--line:#2c4034;--green:#0b2218}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 "Bitter",Georgia,serif}
+.script{font-family:"Marck Script","Segoe Script",cursive;font-weight:400}
+section,header{padding:64px 20px}
+section.alt{background:var(--card)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:24px}
+
+/* Шапка */
+header{background:var(--green);color:var(--green-ink);text-align:center;position:relative;overflow:hidden}
+header .wrap{padding-top:36px}
+header .sig{font-size:clamp(26px,5vw,36px);color:var(--sun);margin:0 0 8px}
+header h1{font-size:clamp(44px,11vw,104px);letter-spacing:-.02em}
+header p{max-width:30em;margin:20px auto 0;font-size:20px}
+.bunting{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-around}
+.bunting i{border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid var(--c)}
+
+/* Торт */
+.cake-box{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:40px 20px;text-align:center}
+.cake{width:240px;max-width:80%;margin:0 auto 12px;display:block}
+.flame{transform-origin:50% 100%;animation:flick .6s ease-in-out infinite alternate;transition:opacity .4s,transform .4s}
+.smoke{opacity:0;transition:opacity .5s}
+@keyframes flick{to{transform:scale(1.15) rotate(3deg)}}
+
+/* Кнопка и скрытый переключатель */
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.btn{font:700 18px "Bitter",serif;background:var(--sun);color:#2a2000;border-radius:4px;padding:14px 26px;cursor:pointer;display:inline-block;box-shadow:0 4px 0 #b5851a}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b5851a}
+.sr:focus-visible ~ .btn{outline:3px solid var(--berry);outline-offset:3px}
+.off,.msg{display:none}
+
+/* Состояние «свечи задуты» */
+.sr:checked ~ .cake .flame{opacity:0;transform:scale(.2);animation:none}
+.sr:checked ~ .cake .smoke{opacity:.5}
+.sr:checked ~ .btn .on{display:none}
+.sr:checked ~ .btn .off{display:inline}
+.sr:checked ~ .msg{display:block;margin:18px 0 0;font-size:24px}
+
+/* Конфетти без скриптов */
+.confetti i{position:fixed;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);opacity:0;pointer-events:none;z-index:5}
+.sr:checked ~ .confetti i{animation:fall var(--d) var(--w) ease-in forwards}
+@keyframes fall{
+  0%{opacity:1;transform:translateY(0) rotate(0)}
+  100%{opacity:1;transform:translateY(110vh) rotate(720deg)}
+}
+
+/* Пожелания */
+.wishes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.wish{background:var(--bg);border-left:6px solid var(--sun);padding:20px 22px;border-radius:0 6px 6px 0}
+.wish:nth-child(2){border-left-color:var(--berry)}
+.wish:nth-child(3){border-left-color:var(--green)}
+.wish p{margin:0 0 10px}
+.wish .who{font-size:26px;color:var(--berry);margin:0}
+
+/* Лента жизни */
+.life{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.life li{padding:0 0 22px 24px;position:relative}
+.life li::before{content:"";position:absolute;left:-9px;top:9px;width:15px;height:15px;border-radius:50%;background:var(--sun);border:3px solid var(--bg)}
+.life b{display:block}
+.life span{color:var(--muted)}
+
+/* Фотоальбом */
+.photos{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.photos figure{margin:0;aspect-ratio:4/5;background:var(--bg);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:10px;color:var(--muted);overflow:hidden}
+.photos figure.has{border:8px solid #fff;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+
+footer{background:var(--green);color:var(--green-ink);text-align:center;padding:48px 20px}
+footer p{margin:0;font-size:34px;color:var(--sun)}
+
+@media (prefers-reduced-motion:reduce){
+  .flame{animation:none}
+  .confetti{display:none}
+}
+
+
+/* Телефоны */
+@media (max-width:600px){
+  body{font-size:17px;-webkit-tap-highlight-color:transparent}
+  section,header{padding:44px 16px}
+  header .wrap{padding-top:28px}
+  header h1{font-size:clamp(36px,12.5vw,60px)}
+  header p{font-size:18px}
+  .bunting i{border-left-width:14px;border-right-width:14px;border-top-width:28px}
+  .bunting i:nth-child(n+9){display:none}
+  .cake-box{padding:28px 14px}
+  .btn{display:block;width:100%;text-align:center;padding:16px 20px}
+  .wishes{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(2,1fr);gap:10px}
+  .confetti i{width:8px;height:12px}
+  footer p{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bunting" aria-hidden="true"><i style="--c:#f2b632"></i><i style="--c:#c4455a"></i><i style="--c:#17402e"></i><i style="--c:#f2b632"></i><i style="--c:#c4455a"></i><i style="--c:#17402e"></i><i style="--c:#f2b632"></i><i style="--c:#c4455a"></i><i style="--c:#17402e"></i><i style="--c:#f2b632"></i><i style="--c:#c4455a"></i><i style="--c:#17402e"></i><i style="--c:#f2b632"></i><i style="--c:#c4455a"></i></div>
+  <div class="wrap">
+    <p class="script sig">Дорогой дедушка,</p>
+    <h1>С днём рождения!</h1>
+    <p>Сегодня тебе <b>64</b>. Мы собрали для тебя маленький праздник: торт, тёплые слова и семейные фото.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Загадай желание</h2>
+    <div class="cake-box">
+      <!-- Переключатель: нажали на кнопку-label, и свечи гаснут -->
+      <input type="checkbox" id="blow" class="sr">
+
+      <svg class="cake" viewBox="0 0 240 220" role="img" aria-label="Праздничный торт со свечами">
+        <g transform="translate(70 0)"><rect x="-4" y="60" width="8" height="46" fill="#c4455a"/><path class="flame" d="M0 36c9 12 9 20 0 24-9-4-9-12 0-24z" fill="#f2b632"/><path class="smoke" d="M0 54q-8-10 0-20t0-18" stroke="#888" fill="none" stroke-width="3"/></g>
+        <g transform="translate(120 0)"><rect x="-4" y="54" width="8" height="52" fill="#f2b632"/><path class="flame" d="M0 30c9 12 9 20 0 24-9-4-9-12 0-24z" fill="#f2b632"/><path class="smoke" d="M0 48q-8-10 0-20t0-18" stroke="#888" fill="none" stroke-width="3"/></g>
+        <g transform="translate(170 0)"><rect x="-4" y="60" width="8" height="46" fill="#17402e"/><path class="flame" d="M0 36c9 12 9 20 0 24-9-4-9-12 0-24z" fill="#f2b632"/><path class="smoke" d="M0 54q-8-10 0-20t0-18" stroke="#888" fill="none" stroke-width="3"/></g>
+        <rect x="30" y="106" width="180" height="40" rx="6" fill="#c4455a"/>
+        <path d="M30 124q15 14 30 0t30 0 30 0 30 0 30 0 30 0v-12H30z" fill="#fff"/>
+        <rect x="14" y="146" width="212" height="56" rx="6" fill="#17402e"/>
+        <rect x="14" y="170" width="212" height="8" fill="#f2b632"/>
+        <ellipse cx="120" cy="206" rx="116" ry="8" fill="#000" opacity=".12"/>
+      </svg>
+
+      <label for="blow" class="btn">
+        <span class="on">Задуть свечи</span>
+        <span class="off">Зажечь снова</span>
+      </label>
+      <p class="msg script">Все свечи погасли. Пусть желание сбудется!</p>
+
+      <div class="confetti" aria-hidden="true"><i style="--x:0vw;--d:2.0s;--w:0.0s;--c:#f2b632"></i><i style="--x:37vw;--d:2.5s;--w:0.12s;--c:#c4455a"></i><i style="--x:74vw;--d:3.0s;--w:0.24s;--c:#17402e"></i><i style="--x:11vw;--d:3.5s;--w:0.36s;--c:#5aa878"></i><i style="--x:48vw;--d:4.0s;--w:0.48s;--c:#f2b632"></i><i style="--x:85vw;--d:2.0s;--w:0.6s;--c:#c4455a"></i><i style="--x:22vw;--d:2.5s;--w:0.0s;--c:#17402e"></i><i style="--x:59vw;--d:3.0s;--w:0.12s;--c:#5aa878"></i><i style="--x:96vw;--d:3.5s;--w:0.24s;--c:#f2b632"></i><i style="--x:33vw;--d:4.0s;--w:0.36s;--c:#c4455a"></i><i style="--x:70vw;--d:2.0s;--w:0.48s;--c:#17402e"></i><i style="--x:7vw;--d:2.5s;--w:0.6s;--c:#5aa878"></i><i style="--x:44vw;--d:3.0s;--w:0.0s;--c:#f2b632"></i><i style="--x:81vw;--d:3.5s;--w:0.12s;--c:#c4455a"></i><i style="--x:18vw;--d:4.0s;--w:0.24s;--c:#17402e"></i><i style="--x:55vw;--d:2.0s;--w:0.36s;--c:#5aa878"></i><i style="--x:92vw;--d:2.5s;--w:0.48s;--c:#f2b632"></i><i style="--x:29vw;--d:3.0s;--w:0.6s;--c:#c4455a"></i><i style="--x:66vw;--d:3.5s;--w:0.0s;--c:#17402e"></i><i style="--x:3vw;--d:4.0s;--w:0.12s;--c:#5aa878"></i><i style="--x:40vw;--d:2.0s;--w:0.24s;--c:#f2b632"></i><i style="--x:77vw;--d:2.5s;--w:0.36s;--c:#c4455a"></i><i style="--x:14vw;--d:3.0s;--w:0.48s;--c:#17402e"></i><i style="--x:51vw;--d:3.5s;--w:0.6s;--c:#5aa878"></i><i style="--x:88vw;--d:4.0s;--w:0.0s;--c:#f2b632"></i><i style="--x:25vw;--d:2.0s;--w:0.12s;--c:#c4455a"></i><i style="--x:62vw;--d:2.5s;--w:0.24s;--c:#17402e"></i><i style="--x:99vw;--d:3.0s;--w:0.36s;--c:#5aa878"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Пожелания от семьи</h2>
+    <div class="wishes">
+      <div class="wish"><p>Здоровья тебе крепкого, как дуб, и бодрости на каждый день. Спасибо, что ты всегда рядом.</p><p class="who script">Юля</p></div>
+      <div class="wish"><p>Пусть рыбалка будет с уловом, а чай всегда горячим. Мы тебя очень любим!</p><p class="who script">Андрей</p></div>
+      <div class="wish"><p>Ты научил нас главному: быть добрыми и не сдаваться. Живи долго и радуйся каждому дню.</p><p class="who script">Арина</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Твои главные годы</h2>
+    <ul class="life">
+      <li><b>Родился</b><span>19 декабря 1962 года</span></li>
+      <li><b>Первая работа</b><span>Первые шаги во взрослую жизнь: с упорством, честным трудом и верой в себя. Именно тогда начал складываться твой характер, за который мы тебя так любим и уважаем.</span></li>
+      <li><b>Встретил бабушку</b><span>Самая важная встреча в жизни</span></li>
+      <li><b>Родились дети и внуки</b><span>С тех пор мы все вместе</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Семейный альбом</h2>
+    <label class="btn">Добавить фото<input id="file" type="file" accept="image/*" multiple class="sr"></label>
+    <div class="photos" id="photos" style="margin-top:20px">
+      <!-- Чтобы вставить фото, положите файл рядом с index.html
+           и замените <figure>…</figure> на:
+           <figure class="has"><img src="foto1.jpg" alt="Описание фото"></figure> -->
+      <figure>Здесь будет ваше фото</figure>
+      <figure>Здесь будет ваше фото</figure>
+      <figure>Здесь будет ваше фото</figure>
+    </div>
+  </div>
+</section>
+
+<footer><p class="script">Мы тебя любим!</p></footer>
+
+<script>
+(function(){
+  var file=document.getElementById("file"), ph=document.getElementById("photos");
+  file.addEventListener("change",function(){
+    Array.prototype.forEach.call(file.files,function(f){
+      var r=new FileReader();
+      r.onload=function(){
+        var fig=ph.querySelector("figure:not(.has)");
+        if(!fig){fig=document.createElement("figure");ph.appendChild(fig);}
+        fig.className="has";fig.textContent="";
+        var im=new Image();im.src=r.result;im.alt="Семейное фото";fig.appendChild(im);
+      };
+      r.readAsDataURL(f);
+    });
+    file.value="";
+  });
+})();
+</script>
+</body>
+</html>
